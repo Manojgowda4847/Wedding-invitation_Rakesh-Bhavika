@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Wedding Invitation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Music -->
+    <audio id="music" loop>
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- Rose Petals -->
+    <div class="petals"></div>
+
+    <!-- Ribbon Page (Intro) -->
+    <section id="ribbonPage">
+      <div class="names-wrapper" id="intro">
+        <div class="name boy-name left">Rakesh</div>
+        <div class="weds-text">Weds</div>
+        <div class="name girl-name right">Bhavika</div>
+      </div>
+
+      <div class="ribbonContainer" onclick="cutRibbon()">
+        <div class="scissor">✂️</div>
+        <div class="ribbon"></div>
+      </div>
+      <p>Click the ribbon to open the invitation</p>
+    </section>
+
+    <!-- Heart Page -->
+    <section id="heartPage">
+      <div class="heartArea">
+        <div id="sparkles"></div>
+        <div id="bigHeart">❤️</div>
+        <div id="namePopup">
+          <span id="boy">Rakesh</span>
+          <span class="heartIcon">❤️</span>
+          <span id="girl">Bhavika</span>
+        </div>
+        <img src="couple.jpg" class="coupleImg" alt="Couple Image" />
+      </div>
+    </section>
+
+    <!-- Family Section -->
+    <section class="content">
+      <h2>With the blessing of our family</h2>
+      <h3>Bride's Family</h3>
+      <p>Shivalingegowda and Savithri</p>
+      <h3>Groom's Family</h3>
+      <p>Ramegowda and Jayalakshmi</p>
+    </section>
+
+    <!-- Wedding Details -->
+    <section class="content">
+      <h2>Wedding Date</h2>
+      <p>16 March 2026</p>
+      <p>Mandya</p>
+
+      <!-- <h2>Wedding Venue</h2>
+      <div class="mapContainer">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31157.724506464638!2d76.84152517431639!3d12.5349927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bafa1e49bd2bad3%3A0xeff569098011dd61!2sA%20and%20A%20convention%20center!5e0!3m2!1sen!2sin!4v1773025236173!5m2!1sen!2sin"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+        ></iframe> -->
+
+      <!-- Get Directions Button -->
+      <!-- <a
+          href="https://www.google.com/maps/dir/?api=1&destination=A+and+A+convention+center,Mandya"
+          target="_blank"
+          class="direction-btn"
+        >
+          Get Directions
+        </a>
+      </div> -->
+
+      <!-- Countdown -->
+      <div class="countdown">
+        <div>
+          <span id="days"></span>
+          <p>Days</p>
+        </div>
+        <div>
+          <span id="hours"></span>
+          <p>Hours</p>
+        </div>
+        <div>
+          <span id="minutes"></span>
+          <p>Minutes</p>
+        </div>
+        <div>
+          <span id="seconds"></span>
+          <p>Seconds</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events -->
+    <!-- Wedding Events -->
+    <div id="events">
+      <h2>Join Us For</h2>
+
+      <div class="event">
+        <h3>Reception</h3>
+        <p>📅 March 15th, 2026</p>
+        <p>🕒 7 PM onwards</p>
+        <p>📍 A & A Convention Centre, Mandya</p>
+      </div>
+
+      <div class="event">
+        <h3>Muhurtham</h3>
+        <p>📅 March 16th, 2026</p>
+        <p>🕒 10:30 AM</p>
+        <p>📍 A & A Convention Centre, Mandya</p>
+      </div>
+    </div>
+    <!-- Venue & Directions -->
+    <div id="venue">
+      <h2>Venue & Directions</h2>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31157.724506464638!2d76.84152517431639!3d12.5349927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bafa1e49bd2bad3%3A0xeff569098011dd61!2sA%20and%20A%20convention%20center!5e0!3m2!1sen!2sin!4v1773025236173!5m2!1sen!2sin"
+        width="100%"
+        height="300"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+      ></iframe>
+      <a
+        href="https://www.google.com/maps/dir//A+%26+A+Convention+Centre,+Mandya"
+        target="_blank"
+        class="direction-btn"
+        >Get Directions</a
+      >
+    </div>
+
+    <!-- Final Message -->
+    <section class="content">
+      <h2>We warmly invite you</h2>
+      <p>
+        Your presence will add joy and blessings to our special day. We look
+        forward to celebrating this beautiful moment with you.
+      </p>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
