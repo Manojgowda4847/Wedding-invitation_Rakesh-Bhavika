@@ -29,10 +29,15 @@ function cutRibbon() {
 
 /* Auto scroll */
 function startAutoScroll() {
-  let scrollSpeed = 0.3;
-  setInterval(() => {
-    window.scrollBy({ top: scrollSpeed, behavior: "smooth" });
-  }, 30);
+  const scrollSpeed = 0.5; // pixels per frame
+  function scrollStep() {
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    if (window.scrollY < maxScroll) {
+      window.scrollBy(0, scrollSpeed);
+      requestAnimationFrame(scrollStep);
+    }
+  }
+  requestAnimationFrame(scrollStep);
 }
 
 /* Countdown */
@@ -144,5 +149,19 @@ function createSparkles() {
         setTimeout(() => s.remove(), 2000);
       }
     }, 300);
+  }
+  function createSparkles() {
+    const container = document.getElementById("sparkles");
+    const maxSparkles = window.innerWidth < 768 ? 10 : 30; // fewer sparkles on mobile
+    for (let i = 0; i < maxSparkles; i++) {
+      const s = document.createElement("div");
+      s.classList.add("sparkle");
+      s.style.top = 50 + Math.random() * 40 - 20 + "%";
+      s.style.left = 50 + Math.random() * 40 - 20 + "%";
+      s.style.width = 3 + Math.random() * 5 + "px";
+      s.style.height = 3 + Math.random() * 5 + "px";
+      container.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }
   }
 }
