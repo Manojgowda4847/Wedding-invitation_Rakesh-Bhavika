@@ -96,4 +96,53 @@ function createSparkles() {
       setTimeout(() => s.remove(), 2000);
     }
   }, 300);
+
+  // Trigger blinking names and sparkles after ribbon cut
+  function showHeartPage() {
+    const heartPage = document.getElementById("heartPage");
+    heartPage.style.display = "flex";
+    heartPage.scrollIntoView({ behavior: "smooth" });
+
+    setTimeout(() => {
+      document.querySelector(".heartArea").classList.add("moveTop");
+    }, 4500);
+
+    // Blink names
+    setTimeout(() => {
+      document.getElementById("boy").classList.add("blink");
+      document.getElementById("girl").classList.add("blink");
+      createSparkles();
+    }, 3000);
+  }
+
+  /* Sparkles around names */
+  function createSparkles() {
+    const container = document.getElementById("sparkles");
+    for (let i = 0; i < 30; i++) {
+      const s = document.createElement("div");
+      s.classList.add("sparkle");
+      s.style.setProperty("--x", Math.random() * 200 - 100 + "px");
+      s.style.setProperty("--y", Math.random() * 200 - 100 + "px");
+      s.style.top = 50 + Math.random() * 40 - 20 + "%";
+      s.style.left = 50 + Math.random() * 40 - 20 + "%";
+      s.style.width = 3 + Math.random() * 5 + "px";
+      s.style.height = 3 + Math.random() * 5 + "px";
+      container.appendChild(s);
+      setTimeout(() => s.remove(), 2000);
+    }
+    setInterval(() => {
+      for (let i = 0; i < 10; i++) {
+        const s = document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.setProperty("--x", Math.random() * 200 - 100 + "px");
+        s.style.setProperty("--y", Math.random() * 200 - 100 + "px");
+        s.style.top = 50 + Math.random() * 40 - 20 + "%";
+        s.style.left = 50 + Math.random() * 40 - 20 + "%";
+        s.style.width = 3 + Math.random() * 5 + "px";
+        s.style.height = 3 + Math.random() * 5 + "px";
+        container.appendChild(s);
+        setTimeout(() => s.remove(), 2000);
+      }
+    }, 300);
+  }
 }

@@ -98,31 +98,172 @@ body {
 /* Heart Page */
 #heartPage {
   display: none;
-}
-.heartArea {
-  position: relative;
-  height: 100vh;
-  display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* allow content to flow */
   align-items: center;
   flex-direction: column;
+  padding: 50px 20px;
+  box-sizing: border-box;
 }
 
+.heartArea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: center;
+}
+/* Couple Image */
+.coupleImg {
+  width: 60%;
+  max-width: 400px;
+  height: auto;
+  opacity: 0.3;
+  object-fit: contain;
+  margin-top: 20px; /* reduce gap */
+}
+
+/* Big Heart */
 #bigHeart {
   font-size: 120px;
   opacity: 0;
   transform: scale(0);
   animation: heartAppear 2s forwards;
 }
-
 #namePopup span {
+  min-width: max-content;
+}
+
+/* Names */
+#namePopup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: scale(0);
+  animation: namePop 1.5s forwards;
+  animation-delay: 2s;
+}
+
+/*#namePopup span {
   font-family: "Great Vibes", cursive;
-  font-size: 40px;
   color: #ff4d6d;
   text-shadow:
     0 0 10px #ff4d6d,
     0 0 20px #ff99aa;
   transition: opacity 0.5s ease-in-out;
+  min-width: max-content; /* prevents collapse on small screens */
+*/
+
+/* Blinking animation */
+.blink {
+  animation: blinkEffect 1s infinite alternate;
+}
+
+@keyframes blinkEffect {
+  0% {
+    opacity: 1;
+    text-shadow:
+      0 0 10px #ff4d6d,
+      0 0 20px #ff99aa;
+  }
+  50% {
+    opacity: 0.3;
+    text-shadow:
+      0 0 5px #ff4d6d,
+      0 0 10px #ff99aa;
+  }
+  100% {
+    opacity: 1;
+    text-shadow:
+      0 0 10px #ff4d6d,
+      0 0 20px #ff99aa;
+  }
+}
+
+/* Couple Image */
+.coupleImg {
+  width: 60%;
+  max-width: 400px;
+  height: auto;
+  opacity: 0.3;
+  object-fit: contain;
+}
+
+/* Sparkles */
+#sparkles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+/* Heart Animations */
+@keyframes heartAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes namePop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #bigHeart {
+    font-size: 80px;
+  }
+  #namePopup {
+    font-size: 30px;
+    gap: 5px;
+  }
+  .coupleImg {
+    width: 80%;
+    max-width: 250px;
+  }
+  #sparkles {
+    width: 70px;
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  #bigHeart {
+    font-size: 60px;
+  }
+  #namePopup {
+    font-size: 24px;
+    gap: 4px;
+  }
+  .coupleImg {
+    width: 90%;
+    max-width: 200px;
+  }
+  #sparkles {
+    width: 50px;
+    height: 50px;
+  }
 }
 
 .blink {
@@ -198,7 +339,7 @@ body {
     transform: scale(1);
   }
 }
-.moveTop {
+/*.moveTop {
   animation: moveTop 2s forwards;
 }
 @keyframes moveTop {
@@ -208,7 +349,7 @@ body {
   100% {
     transform: translateY(-250px);
   }
-}
+}*/
 
 /* Countdown */
 .countdown {
